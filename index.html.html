@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisata Yogyakarta - Explore Jogja</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-blue: #1e40af;
+            --primary-orange: #f97316;
+            --warm-cream: #fef3c7;
+            --text-dark: #1f2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #2563eb 100%);
+            padding: 1rem 0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white !important;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .navbar-brand span {
+            color: var(--primary-orange);
+        }
+
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            margin: 0 0.5rem;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-orange) !important;
+            transform: translateY(-2px);
+        }
+
+        /* Carousel/Slider */
+        .carousel {
+            height: 600px;
+            position: relative;
+        }
+
+        .carousel-item {
+            height: 600px;
+        }
+
+        .carousel-item img {
+            object-fit: cover;
+            height: 100%;
+            width: 100%;
+            filter: brightness(0.7);
+        }
+
+        .carousel-caption {
+            bottom: 50%;
+            transform: translateY(50%);
+        }
+
+        .carousel-caption h1 {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+            animation: fadeInUp 1s ease;
+        }
+
+        .carousel-caption p {
+            font-size: 1.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            animation: fadeInUp 1.5s ease;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Sections */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-orange), var(--primary-blue));
+            border-radius: 2px;
+        }
+
+        /* Destination Cards */
+        .destination-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .destination-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+
+        .destination-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 1.5rem;
+        }
+
+        .card-title {
+            color: var(--primary-blue);
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Culinary Section */
+        #kuliner {
+            background: linear-gradient(135deg, var(--warm-cream) 0%, #fde68a 100%);
+        }
+
+        .culinary-item {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .culinary-item:hover {
+            transform: scale(1.05);
+        }
+
+        .culinary-item h4 {
+            color: var(--primary-orange);
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        /* Do's and Don'ts */
+        #tips {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        }
+
+        .tips-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .tip-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .tip-card.do {
+            border-left: 5px solid #10b981;
+        }
+
+        .tip-card.dont {
+            border-left: 5px solid #ef4444;
+        }
+
+        .tip-card h4 {
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
+
+        .tip-card.do h4 {
+            color: #10b981;
+        }
+
+        .tip-card.dont h4 {
+            color: #ef4444;
+        }
+
+        .tip-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .tip-card ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .tip-card ul li::before {
+            position: absolute;
+            left: 0;
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+        }
+
+        .tip-card.do ul li::before {
+            content: '\f00c';
+            color: #10b981;
+        }
+
+        .tip-card.dont ul li::before {
+            content: '\f00d';
+            color: #ef4444;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, #1e3a8a 100%);
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        footer a {
+            color: var(--primary-orange);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            color: white;
+        }
+
+
+
+
+
+        /* Social Media Floating Buttons */
+        .social-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            background-color: #25d366;
+            color: #FFF;
+            border-radius: 50px;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 3px #999;
+            z-index: 100;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .social-float:hover {
+            text-decoration: none;
+        }
+
+        .social-float:hover {
+            transform: scale(1.1);
+            box-shadow: 4px 4px 6px #999;
+        }
+
+        .whatsapp-float {
+            bottom: 20px;
+            right: 20px;
+        }
+
+        .instagram-float {
+            bottom: 90px;
+            right: 20px;
+            background-color: #E4405F;
+        }
+
+        .tiktok-float {
+            bottom: 160px;
+            right: 20px;
+            background-color: #000000;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .carousel {
+                height: 400px;
+            }
+
+            .carousel-item {
+                height: 400px;
+            }
+
+            .carousel-caption h1 {
+                font-size: 2rem;
+            }
+
+            .carousel-caption p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .social-float {
+                width: 50px;
+                height: 50px;
+                font-size: 25px;
+            }
+
+            .whatsapp-float {
+                bottom: 15px;
+                right: 15px;
+            }
+
+            .instagram-float {
+                bottom: 75px;
+                right: 15px;
+            }
+
+            .tiktok-float {
+                bottom: 135px;
+                right: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="fas fa-mountain"></i> Explore<span>Jogja</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#destinasi">Destinasi</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#kuliner">Kuliner</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#tips">Tips Wisata</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Carousel/Jumbotron -->
+    <div id="home" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#home" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#home" data-bs-slide-to="1"></button>
+            <button type="button" data-bs-target="#home" data-bs-slide-to="2"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <img src="https://dynamic-media-cdn.tripadvisor.com/media/photo-o/17/bf/47/61/yogyakarta-monument.jpg?w=1200&h=-1&s=1" alt="Candi Borobudur">
+                <div class="carousel-caption">
+                    <h1 style="color: white;">Selamat Datang di Tugu Yogyakarta</h1>
+                    <p>Kota Budaya Penuh Pesona</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://th.bing.com/th/id/R.6b5568fb7ad32b9efd511527a57bcc91?rik=%2f6WtKsM3T%2fs0qA&riu=http%3a%2f%2f2.bp.blogspot.com%2f-kXi0msZ3w0w%2fU_QRmA-LoxI%2fAAAAAAAAfes%2fMX6te1e2pTo%2fs1600%2fSejarah%2bCandi%2bPrambanan%2bLengkap.jpg&ehk=NkWHmp7V6vvSHs5RQkviLlC31DvB%2ba8s1rvV9KsEI%2bE%3d&risl=&pid=ImgRaw&r=0" alt="Candi Prambanan">
+                <div class="carousel-caption">
+                    <h1 style="color: white;">Keajaiban Candi Prambanan</h1>
+                    <p>Warisan Dunia UNESCO</p>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <img src="https://thumbs.dreamstime.com/b/sunset-pantai-selatan-yang-indah-315124938.jpg" alt="Pantai Yogyakarta">
+                <div class="carousel-caption">
+                    <h1 style="color: white;">Pantai Indah Selatan</h1>
+                    <p style="color: white;">Pesona Alam yang Memukau</p>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" type="button" data-bs-target="#home" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#home" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+
+    <!-- Destinasi Wisata -->
+    <section id="destinasi">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="section-title">Destinasi Wisata Populer</h2>
+                <p class="lead">Jelajahi tempat-tempat menakjubkan di Yogyakarta</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="destination-card">
+                        <img src="https://asset.kompas.com/crops/sdelWdTyKftRI41yvMYhTsOblIg=/0x0:597x398/750x500/data/photo/2021/09/16/61433b6621325.jpg" alt="Candi Borobudur">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-landmark"></i> Benteng Vredeburg</h3>
+                            <p>Benteng Vredeburg adalah benteng bersejarah yang dibangun oleh Belanda pada abad ke-18. Benteng ini menjadi saksi bisu perjuangan kemerdekaan Indonesia. Kini berfungsi sebagai museum yang menyimpan koleksi sejarah perjuangan bangsa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="destination-card">
+                        <img src="https://th.bing.com/th/id/R.6b5568fb7ad32b9efd511527a57bcc91?rik=%2f6WtKsM3T%2fs0qA&riu=http%3a%2f%2f2.bp.blogspot.com%2f-kXi0msZ3w0w%2fU_QRmA-LoxI%2fAAAAAAAAfes%2fMX6te1e2pTo%2fs1600%2fSejarah%2bCandi%2bPrambanan%2bLengkap.jpg&ehk=NkWHmp7V6vvSHs5RQkviLlC31DvB%2ba8s1rvV9KsEI%2bE%3d&risl=&pid=ImgRaw&r=0" alt="Candi Prambanan">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-gopuram"></i> Candi Prambanan</h3>
+                            <p>Kompleks candi Hindu terbesar di Indonesia yang didedikasikan untuk Trimurti: Brahma, Wisnu, dan Siwa. Arsitektur megah dengan tinggi mencapai 47 meter. Pertunjukan Ramayana Ballet di malam hari menambah keajaiban tempat ini.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="destination-card">
+                        <img src="https://i1.wp.com/yogyakarta-tours.com/wp-content/uploads/2019/10/Keraton-Yogyakarta.jpg?w=1080&ssl=1" alt="Keraton Yogyakarta">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-crown"></i> Keraton Yogyakarta</h3>
+                            <p>Istana resmi Kesultanan Yogyakarta yang masih berfungsi hingga kini. Bangunan berarsitektur Jawa klasik ini menjadi pusat kebudayaan. Anda dapat menyaksikan abdi dalem dan koleksi pusaka kerajaan yang bersejarah.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="destination-card">
+                        <img src="https://satujam.com/wp-content/uploads/2016/01/3.-Pantai-parangtritis-Yogyakarta.jpg" alt="Pantai Parangtritis">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-umbrella-beach"></i> Pantai Parangtritis</h3>
+                            <p>Pantai legendaris dengan pasir hitam dan ombak besar. Tempat ini dipenuhi mitos Nyi Roro Kidul. Aktivitas favorit termasuk naik ATV, paralayang, dan menikmati sunset spektakuler. Gumuk pasir di sekitarnya menciptakan lanskap unik.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="destination-card">
+                        <img src="https://th.bing.com/th/id/R.7f6e4e7b843964b0900418e068813fee?rik=xHt6lBqtX%2b%2fLJA&riu=http%3a%2f%2fterasmalioboro.jogjaprov.go.id%2fwp-content%2fuploads%2f2022%2f08%2f5ee208425be9b.jpg&ehk=VWebvRMmkOKXpm2uauEX%2fYpnQUsi9e8RfJPIMT%2bCDrI%3d&risl=&pid=ImgRaw&r=0" alt="Malioboro">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-shopping-bag"></i> Malioboro</h3>
+                            <p>Jantung kota Yogyakarta dengan jajaran toko souvenir, batik, dan kuliner khas. Suasana hidup 24 jam dengan pedagang kaki lima yang ramah. Naik andong (kereta kuda) menyusuri Malioboro adalah pengalaman klasik yang wajib dicoba.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 fade-in">
+                    <div class="destination-card">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.0GYP1Px7cPVPidL2iZQjcgHaFm?cb=12ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Taman Sari">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-water"></i> Taman Sari</h3>
+                            <p>Bekas taman atau kebun istana Keraton Yogyakarta. Kompleks ini dulunya digunakan sebagai tempat peristirahatan Sultan. Kolam pemandian bersejarah dan terowongan bawah tanah rahasia menjadi daya tarik utama wisatawan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Kuliner -->
+    <section id="kuliner">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="section-title">Kuliner Khas Yogyakarta</h2>
+                <p class="lead">Nikmati kelezatan masakan tradisional Jogja</p>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 fade-in">
+                    <div class="culinary-item">
+                        <img src="https://1.bp.blogspot.com/-VEUnt1a8YNg/X6-nKr5vqEI/AAAAAAAAAEc/w93MdluimjkuC5zmCvrsBWCU1puemoHlwCLcBGAsYHQ/s1024/picture-1526753883.jpg" alt="Gudeg" style="width: 100%; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 1rem;">
+                        <h4><i class="fas fa-utensils"></i> Gudeg</h4>
+                        <p>Makanan ikonik Yogyakarta yang terbuat dari nangka muda dimasak dengan santan dan gula Jawa. Disajikan dengan ayam kampung, telur, krecek (kulit sapi), dan sambal krecek. Cita rasa manis gurih yang khas membuat gudeg disukai banyak orang. Cobalah Gudeg Yu Djum atau Gudeg Pawon yang legendaris.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 fade-in">
+                    <div class="culinary-item">
+                        <img src="https://img-global.cpcdn.com/recipes/9c453cd0dcbf0bae/751x532cq70/ayam-goreng-mbok-berek-foto-resep-utama.jpg" alt="Ayam Goreng Mbok Berek" style="width: 100%; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 1rem;">
+                        <h4><i class="fas fa-drumstick-bite"></i> Ayam Goreng Mbok Berek</h4>
+                        <p>Ayam goreng legendaris dengan bumbu meresap sempurna dan tekstur renyah di luar, juicy di dalam. Digoreng dengan minyak kelapa dan bumbu rahasia turun-temurun. Satu porsi biasanya dilengkapi nasi hangat, sambal terasi pedas, dan lalapan segar. Restoran ini sudah berdiri sejak 1960-an.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 fade-in">
+                    <div class="culinary-item">
+                        <img src="https://down-id.img.susercontent.com/file/526c00df656e9afdc1e807000d4ae6e4" alt="Bakpia Pathok" style="width: 100%; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 1rem;">
+                        <h4><i class="fas fa-ice-cream"></i> Bakpia Pathok</h4>
+                        <p>Kue tradisional berisi kacang hijau yang menjadi oleh-oleh wajib dari Jogja. Kulitnya lembut dan isinya manis legit. Kini tersedia berbagai varian rasa modern seperti cokelat, keju, dan durian. Bakpia Pathok 25 dan Kurnia Sari adalah yang paling terkenal.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 fade-in">
+                    <div class="culinary-item">
+                        <img src="https://assets-cloudflare.segari-ops.id/recipes/Oseng-Mercon-lsbcnda0DgF0L.jpg" alt="Oseng-oseng Mercon" style="width: 100%; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 1rem;">
+                        <h4><i class="fas fa-pepper-hot"></i> Oseng-oseng Mercon</h4>
+                        <p>Tumisan pedas khas Jogja dengan level kepedasan yang menantang! Terbuat dari daging sapi, cumi, atau kikil yang ditumis dengan cabai rawit super pedas. Cocok untuk pecinta makanan pedas ekstrem. Biasanya ditemani nasi putih hangat dan es teh manis untuk meredakan pedasnya.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 fade-in">
+                    <div class="culinary-item">
+                        <img src="https://tse3.mm.bing.net/th/id/OIP.ryQ-qL27oHJpE9giVs8WqQAAAA?cb=12ucfimg=1&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sate Klathak" style="width: 100%; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 1rem;">
+                        <h4><i class="fas fa-fish"></i> Sate Klathak</h4>
+                        <p>Sate kambing unik tanpa bumbu kacang, hanya menggunakan garam dan tusukan dari jeruji sepeda! Dagingnya empuk dan gurih alami tanpa bumbu berlebihan. Dibakar dengan bara arang hingga mengeluarkan aroma sedap. Disajikan dengan sambal terasi dan wedang uwuh hangat.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6 fade-in">
+                    <div class="culinary-item">
+                        <img src="https://bobobox.com/blog/wp-content/uploads/2023/10/Yangko-2.webp" alt="Yangko" style="width: 100%; height: 200px; object-fit: cover; border-radius: 15px; margin-bottom: 1rem;">
+                        <h4><i class="fas fa-cookie"></i> Yangko</h4>
+                        <p>Jajanan tradisional kenyal manis yang terbuat dari tepung ketan. Teksturnya lembut dan chewy dengan taburan kelapa parut dan gula halus. Rasanya manis legit dengan aroma pandan yang khas. Yangko Jogja terkenal dengan kualitas terbaik dan menjadi oleh-oleh favorit wisatawan.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Do's and Don'ts -->
+    <section id="tips">
+        <div class="container">
+            <div class="text-center mb-5 fade-in">
+                <h2 class="section-title">Tips Wisata di Yogyakarta</h2>
+                <p class="lead">Hal yang perlu diperhatikan saat berkunjung ke Jogja</p>
+            </div>
+
+            <div class="tips-container">
+                <div class="tip-card do fade-in">
+                    <h4><i class="fas fa-check-circle"></i> DO - Lakukan Ini</h4>
+                    <ul>
+                        <li>Gunakan pakaian sopan saat mengunjungi tempat ibadah dan keraton</li>
+                        <li>Tawar-menawar dengan sopan di pasar tradisional</li>
+                        <li>Coba naik transportasi lokal seperti becak dan andong</li>
+                        <li>Hormati adat dan budaya setempat</li>
+                        <li>Datang pagi hari untuk menghindari keramaian di candi</li>
+                        <li>Siapkan uang tunai karena banyak tempat belum terima cashless</li>
+                        <li>Cicipi jajanan pasar dan angkringan untuk pengalaman autentik</li>
+                        <li>Gunakan sunscreen dan topi karena cuaca panas</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card dont fade-in">
+                    <h4><i class="fas fa-times-circle"></i> DON'T - Hindari Ini</h4>
+                    <ul>
+                        <li>Jangan pakai pakaian minim saat ke tempat suci</li>
+                        <li>Jangan buang sampah sembarangan</li>
+                        <li>Jangan menyentuh relief dan patung di candi</li>
+                        <li>Hindari berenang di Parangtritis karena ombak berbahaya</li>
+                        <li>Jangan pakai warna hijau saat ke Pantai Selatan (kepercayaan lokal)</li>
+                        <li>Jangan foto sembarangan di area keraton tanpa izin</li>
+                        <li>Hindari makan makanan pedas berlebihan jika tidak terbiasa</li>
+                        <li>Jangan berkendara ugal-ugalan, hormati pejalan kaki</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="row mt-5">
+                <div class="col-md-12 fade-in">
+                    <div class="alert alert-info" role="alert">
+                        <h5><i class="fas fa-info-circle"></i> Tips Tambahan:</h5>
+                        <p class="mb-0">Waktu terbaik berkunjung ke Yogyakarta adalah April-Oktober (musim kemarau). Siapkan budget sekitar Rp 500.000 - Rp 1.000.000 per hari untuk akomodasi, makan, dan transportasi yang nyaman. Pesan hotel atau homestay jauh-jauh hari terutama saat musim liburan. Download aplikasi transportasi online untuk kemudahan mobilitas.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h5><i class="fas fa-mountain"></i> ExploreJogja</h5>
+                    <p>Portal wisata terlengkap untuk menjelajahi keindahan dan kebudayaan Yogyakarta. Temukan destinasi terbaik, kuliner lezat, dan tips wisata bermanfaat.</p>
+                </div>
+                <div class="col-md-6">
+                    <h5>Kontak</h5>
+                    <p>
+                        <i class="fab fa-tiktok"></i> narrdtya<br>
+                        <i class="fab fa-instagram"></i> @nararadityaaa<br>
+                        <i class="fab fa-whatsapp"></i> 6285658177244
+                    </p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.3); margin: 2rem 0;">
+            <div class="text-center">
+                <p>&copy; 2025 ExploreJogja. Dibuat dengan <i class="fas fa-heart" style="color: #ef4444;"></i> untuk Yogyakarta</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Social Media Floating Buttons -->
+    <a href="https://wa.me/6285658177244" class="social-float whatsapp-float" target="_blank" title="Hubungi via WhatsApp 6285658177244">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="https://instagram.com/@nararadityaaa" class="social-float instagram-float" target="_blank" title="Follow di Instagram">
+        <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://tiktok.com/@narrdtya" class="social-float tiktok-float" target="_blank" title="Follow di TikTok">
+        <i class="fab fa-tiktok"></i>
+    </a>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fade-in animation on scroll
+        const fadeElements = document.querySelectorAll('.fade-in');
+
+        const appearOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -100px 0px"
+        };
+
+        const appearOnScroll = new IntersectionObserver(function(entries, appearOnScroll) {
+            entries.forEach(entry => {
+                if (!entry.isIntersecting) {
+                    return;
+                } else {
+                    entry.target.classList.add('visible');
+                    appearOnScroll.unobserve(entry.target);
+                }
+            });
+        }, appearOptions);
+
+        fadeElements.forEach(element => {
+            appearOnScroll.observe(element);
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 70;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 8px 16px rgba(0,0,0,0.2)';
+            } else {
+                navbar.style.boxShadow = '0 4px 6px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
